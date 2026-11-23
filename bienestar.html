@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bienestar · Alodetalle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=ADLaM+Display&family=Afacad&family=Alatsi&family=DM+Serif+Display&family=Inter:wght@700&family=Inria+Serif:wght@700&family=Instrument+Sans:wght@600;700&family=Istok+Web:wght@700&family=Pattaya&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/bienestar.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav__in">
+      <a href="index.html" class="logo">Alo<span>detalle</span></a>
+      <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="nav__links" id="menu">
+        <a href="categorias.html" aria-current="page">Categorias</a>
+        <a href="asistente.html">Asistente</a>
+        <a href="empresas.html">Empresas</a>
+        <a href="blog.html">Blog</a>
+      </nav>
+      <div class="nav__actions">
+        <a href="perfil.html" class="pill pill--dark pill--sm" id="profile-link" hidden>Mi perfil <span class="avatar" aria-hidden="true">👤</span></a>
+        <a href="carrito.html" class="pill pill--dark" id="cart-link" hidden>Carrito <b class="badge" id="cart-count" hidden>0</b></a>
+        <a href="login.html" class="pill pill--dark pill--sm" id="login-link">Iniciar Sesión <span class="avatar" aria-hidden="true">👤</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="chero" style="--theme:#6e978d">
+      <div class="chero__in">
+        <div>
+          <p class="chero__eyebrow">Categoría Bienestar</p>
+          <h1>Regala el <em>descanso</em> que tanto merece</h1>
+          <p class="chero__lead">Packs de bienestar diseñados para crear un momento de paz en medio del caos del día a día.</p>
+          <div class="chero__cta">
+            <a href="#packs" class="btn chero__btn chero__btn--gold">ver packs</a>
+            <a href="asistente.html" class="btn chero__btn chero__btn--ghost">Usar asistente</a>
+          </div>
+        </div>
+        <div class="minis">
+          <a href="#packs" class="mini"><span class="mini__e" aria-hidden="true">🛀🏼</span><b>Kit Baño Ritual</b><span>s/. 89</span></a>
+          <a href="#packs" class="mini"><span class="mini__e" aria-hidden="true">🕯️</span><b>Set Aromaterapia</b><span>s/. 69</span></a>
+          <a href="#packs" class="mini"><span class="mini__e" aria-hidden="true">🍵</span><b>Té &amp; Meditación</b><span>s/. 59</span></a>
+          <a href="#packs" class="mini"><span class="mini__e" aria-hidden="true">🌿</span><b>Pack Zen Completo</b><span>s/. 149</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cpacks" id="packs">
+      <div class="cpacks__grid">
+        <article class="pcard">
+          <div class="pcard__img" style="--c:#e9e2d6" aria-hidden="true">🛀🏼</div>
+          <div class="pcard__body">
+            <h3>Kit Baño Ritual Premium</h3>
+            <p class="pcard__desc">Sales, aceites esenciales y velas para el baño perfecto.</p>
+            <p class="pcard__price">S/.89</p>
+            <button type="button" class="pcard__btn js-add">Preparar mi detalle</button>
+          </div>
+        </article>
+        <article class="pcard">
+          <div class="pcard__img" style="--c:#e9e2d7" aria-hidden="true">🌿</div>
+          <div class="pcard__body">
+            <h3>Pack Zen Completo</h3>
+            <p class="pcard__desc">Difusor, aceites y guía de meditación.</p>
+            <p class="pcard__price">S/.149</p>
+            <button type="button" class="pcard__btn js-add">Preparar mi detalle</button>
+          </div>
+        </article>
+        <article class="pcard">
+          <div class="pcard__img" style="--c:#e2f1ec" aria-hidden="true">🍵</div>
+          <div class="pcard__body">
+            <h3>Té &amp; Meditación Box</h3>
+            <p class="pcard__desc">Selección de tés premium con guía de mindfulness.</p>
+            <p class="pcard__price">S/.79</p>
+            <a href="#" class="pcard__btn pcard__btn--outline">Ver detalle</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <a href="index.html" class="logo logo--big">Alo<span>detalle</span></a>
+          <p class="footer__tag">Regalos que conectan. Momentos que permanecen. Diseñados para emocionar a quien más quieres.</p>
+          <div class="social">
+            <a href="#" aria-label="Instagram">📸</a><a href="#" aria-label="TikTok">🎵</a><a href="#" aria-label="WhatsApp">💬</a><a href="#" aria-label="Mi perfil">👤</a>
+          </div>
+        </div>
+        <div><h4>EXPLORAR</h4><a href="categorias.html">Categorías</a><a href="asistente.html">Asistente de regalos</a><a href="zodiaco.html">Por signo zodiacal</a><a href="empresas.html">Regalos corporativos</a></div>
+        <div><h4>MOMENTOS</h4><a href="#">Reconciliación</a><a href="bienestar.html">Para el estrés</a><a href="pareja.html">Pareja</a><a href="#">Experiencias</a></div>
+        <div><h4>NOSOTROS</h4><a href="#">Quiénes somos</a><a href="blog.html">Blog</a><a href="login.html">Mi perfil</a><a href="#">Política de envíos</a></div>
+      </div>
+      <div class="footer__bar"><span>© 2025 Alodetalle. Todos los derechos reservados.</span><span>Hecho con 💛 en Lima, Perú</span></div>
+    </div>
+  </footer>
+
+  <script src="js/index.js"></script>
+</body>
+</html>

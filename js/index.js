@@ -19,8 +19,10 @@ try { isLoggedIn = localStorage.getItem('loggedIn') === 'true'; } catch (e) {}
 
 const cartLink = document.getElementById('cart-link');
 const loginLink = document.getElementById('login-link');
+const profileLink = document.getElementById('profile-link');
 cartLink.hidden = !isLoggedIn;   // el carrito solo se ve con sesión
 loginLink.hidden = isLoggedIn;   // el invitado ve "Iniciar Sesión"
+if (profileLink) profileLink.hidden = !isLoggedIn; // el perfil solo se ve con sesión
 
 // Contador del carrito (demo; luego se conecta al backend)
 const count = document.getElementById('cart-count');

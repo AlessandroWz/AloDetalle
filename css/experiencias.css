@@ -1,0 +1,52 @@
+/* Estilos propios de Experiencias (el resto viene de index.css) */
+.nav__links a[aria-current="page"] { color: var(--navy); }
+
+/* Hero */
+.chero { background: #b5705a; color: #fff; padding: 96px 0 104px; }
+.chero__in { max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.chero__eyebrow { font: 700 14px "Inter", sans-serif; letter-spacing: .25em; color: #e0dbd3; text-transform: uppercase; margin-bottom: 18px; }
+.chero h1 { font: 400 clamp(38px, 4.6vw, 60px) / 1.17 var(--serif); letter-spacing: .02em; }
+.chero h1 em { font-family: "Pattaya", cursive; font-style: normal; color: #c5a058; font-size: 1.08em; }
+.chero__lead { max-width: 560px; margin: 24px 0 36px; font: 600 18px/1.5 var(--sans); color: rgba(255, 255, 255, .54); }
+.chero__cta { display: flex; flex-wrap: wrap; gap: 20px; }
+.chero__btn { height: 57px; padding: 0 36px; font: 600 19px var(--sans); letter-spacing: .02em; box-shadow: none; }
+.chero__btn--gold { background: #c5a059; color: #383838; }
+.chero__btn--ghost { background: rgba(255, 255, 255, .24); border: 1px solid rgba(255, 255, 255, .18); color: #eaeaea; }
+
+/* Panel derecho: mini tarjetas (Bienestar) */
+.minis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.mini { display: flex; flex-direction: column; gap: 4px; padding: 24px; min-height: 156px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 20px; background: rgba(255, 255, 255, .07); font-family: var(--sans); font-weight: 600; color: #fff; transition: transform .25s, background .25s; }
+.mini:hover { transform: translateY(-4px); background: rgba(255, 255, 255, .13); }
+.mini__e { font-size: 36px; line-height: 1.1; margin-bottom: 6px; }
+.mini b { font: 400 18px var(--serif); }
+.mini span { font-weight: 700; font-size: 18px; color: #d1af5c; }
+
+/* Panel derecho: emoji grande (Pareja) */
+.chero__big { justify-self: center; font-size: clamp(96px, 12vw, 150px); line-height: 1; }
+
+/* Listado de packs */
+.cpacks { padding: 72px 0 96px; }
+.cpacks__grid { max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.pcard { display: flex; flex-direction: column; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 2px 2px 4px rgba(0, 0, 0, .25); transition: transform .25s; }
+.pcard:hover { transform: translateY(-6px); }
+.pcard__img { height: 220px; display: grid; place-items: center; font-size: 64px; background: var(--c); }
+.pcard__body { display: flex; flex-direction: column; flex: 1; padding: 24px 24px 28px; }
+.pcard h3 { font: 400 24px/1.2 var(--serif); color: #000; }
+.pcard__desc { margin-top: 8px; font: 400 16px/1.4 "Afacad", var(--body); letter-spacing: .06em; color: #949597; flex: 1; }
+.pcard__price { margin: 14px 0 18px; font: 400 27px "ADLaM Display", "Alatsi", sans-serif; color: #000; }
+.pcard__btn { align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 28px; border-radius: 40px; border: 1px solid transparent; cursor: pointer; font: 700 16px "Calibri", var(--sans); letter-spacing: .11em; color: #000; background: #caa359; transition: filter .2s, transform .1s; }
+.pcard__btn:hover { filter: brightness(1.08); }
+.pcard__btn:active { transform: translateY(1px); }
+.pcard__btn--outline { background: #fff; border-color: #000; }
+
+@media (max-width: 1000px) {
+  .chero { padding: 64px 0 72px; }
+  .chero__in { grid-template-columns: 1fr; gap: 40px; }
+  .chero__big { display: none; }
+  .cpacks__grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+}
+@media (max-width: 640px) {
+  .minis { grid-template-columns: 1fr; }
+  .cpacks__grid { grid-template-columns: 1fr; }
+  .chero__btn { padding: 0 24px; font-size: 17px; }
+}
