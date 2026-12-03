@@ -1,0 +1,20 @@
+<style>.res{display:flex;gap:16px;margin-bottom:20px}.res .tarjeta{flex:1}.res b{display:block;font-family:'DM Serif Display',Georgia,serif;font-size:1.8rem;font-weight:400}.emb{display:grid;gap:8px}.emb div{display:flex;align-items:center;gap:12px}.emb span.t{width:170px;font-size:.92rem}.emb .b{flex:1;background:var(--linea);height:26px;border-radius:5px}.emb .b i{display:flex;align-items:center;padding-left:10px;height:26px;border-radius:5px;background:var(--oro);color:#fff;font-size:.85rem}.sube{color:var(--verde);font-weight:700}</style></head><body>
+    <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alodetalle - Analítica</title><link rel="stylesheet" href="css/estilos.css">
+<header class="barra"><div class="marca">Alo<span>detalle</span> <span style="color:var(--suave);font-size:1rem">Administración</span></div><nav><span>Artículos</span><span>Pedidos</span><span>Reportes</span><b>Analítica</b></nav></header>
+<main>
+<div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:20px"><h1>Analítica web y recomendador</h1><span class="prueba">Sesiones de prueba · 1 al 30 de octubre</span></div>
+<div class="res"><div class="tarjeta"><span class="aviso">Sesiones</span><b>312</b></div><div class="tarjeta"><span class="aviso">Páginas por sesión</span><b>4.6</b></div><div class="tarjeta"><span class="aviso">Clic en recomendados</span><b>41 %</b></div><div class="tarjeta"><span class="aviso">Conversión</span><b>8.3 %</b></div></div>
+<section class="tarjeta" style="margin-bottom:20px"><h2>Recorrido de compra</h2><div class="emb">
+<div><span class="t">Visitas al catálogo</span><div class="b"><i style="width:100%">312</i></div></div>
+<div><span class="t">Vieron un recomendado</span><div class="b"><i style="width:64%">199</i></div></div>
+<div><span class="t">Agregaron al carrito</span><div class="b"><i style="width:30%">94</i></div></div>
+<div><span class="t">Pagaron</span><div class="b"><i style="width:9%">26</i></div></div></div></section>
+<section class="tarjeta"><h2>Ajuste del recomendador</h2>
+<p class="aviso">Pesos de cada criterio antes y después de revisar las métricas del sprint.</p>
+<table><thead><tr><th>Criterio</th><th class="n">Antes</th><th class="n">Después</th><th>Motivo</th></tr></thead><tbody>
+<tr><td>Ocasión</td><td class="n">0.40</td><td class="n sube">0.45</td><td>Es lo que más filtran los clientes antes de comprar</td></tr>
+<tr><td>Destinatario</td><td class="n">0.30</td><td class="n">0.30</td><td>Sin cambio</td></tr>
+<tr><td>Rango de precio</td><td class="n">0.20</td><td class="n">0.15</td><td>Poco clic en recomendados por precio</td></tr>
+<tr><td>Popularidad</td><td class="n">0.10</td><td class="n">0.10</td><td>Sin cambio</td></tr></tbody></table>
+<p class="aviso">Clic en recomendados: 33 % antes del ajuste, 41 % después (datos de prueba).</p></section>
+</main></body></html>
