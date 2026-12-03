@@ -110,7 +110,7 @@ form.addEventListener('submit', async (e) => {
     // Nunca se guardan ni se envían los datos de la tarjeta en esta demo.
     const order = {
       cliente: { nombre: $('nombre').value.trim(), apellido: $('apellido').value.trim(), email: $('email').value.trim(), celular: $('celular').value.trim() },
-      entrega: { direccion: $('direccion').value.trim(), distrito: $('distrito').value.trim(), referencia: $('referencia').value.trim(), fecha: $('fecha').value },
+      entrega: { direccion: $('direccion').value.trim(), distrito: $('distrito').value.trim(), referencia: $('referencia').value.trim(), fecha: $('fecha').value, hora: $('hora').value },
       pago: form.pago.value,
       items: orderItems, extras, total,
     };
@@ -143,7 +143,7 @@ form.addEventListener('submit', async (e) => {
             <li><span>🚚</span>En camino</li>
             <li><span>🏠</span>Entregado</li>
           </ol>
-          <p class="track__eta">Entrega estimada: <b id="d-fecha"></b></p>
+          <p class="track__eta">Entrega estimada: <b id="d-fecha"></b> · <b id="d-hora"></b></p>
         </div>
         <div class="done__btns">
           <a class="done__b done__b--gold" href="index.html">Seguir comprando</a>
@@ -152,6 +152,7 @@ form.addEventListener('submit', async (e) => {
       </div>`;
     $('d-mail').textContent = order.cliente.email;
     $('d-fecha').textContent = fechaTxt;
+    $('d-hora').textContent = order.entrega.hora;
     const badge = $('cart-count'); if (badge) badge.hidden = true;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (err) {
