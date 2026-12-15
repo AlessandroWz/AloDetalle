@@ -1,0 +1,35 @@
+/* Usuarios (diseño de Figma). Se carga después de admin.css y pedidosadmin.css */
+.usr { min-width: 860px; }
+.usr th { padding: 11px 12px; letter-spacing: .08em; line-height: 1.4; }
+.usr td { padding: 14px 12px; }
+.usr th:first-child, .usr td:first-child { padding-left: 24px; }
+.usr th:last-child, .usr td:last-child { padding-right: 24px; }
+.usr .acts button { padding: 0 12px; }
+
+.u { display: flex; align-items: center; gap: 12px; }
+.u i { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--navy); }
+.u b { display: block; font-size: 12px; color: var(--navy); }
+.u small { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.mail { font-size: 12px; font-weight: 700; color: var(--navy); }
+
+/* Roles (reutilizan .pill de admin.css) */
+.pill--admin { background: #eef0ec; color: var(--navy); }
+.pill--empleado { background: #e6edeb; color: #2e7d52; }
+.pill--repartidor { background: #f6efe1; color: var(--gold); }
+
+/* Pedidos asignados (solo repartidores) */
+.asig b { display: block; font-size: 12px; color: var(--gold); }
+.asig small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
+
+/* Estado y último acceso */
+.est { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #2e7d52; }
+.est::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.est--inactivo { color: var(--muted); }
+.ult { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+/* Usuario desactivado */
+.is-off .u, .is-off .mail { opacity: .55; }
+
+/* Botón Eliminar (se suma a .acts button de pedidosadmin.css) */
+.acts .danger { background: #fee2e2; color: #b91c1c; }
+.acts .danger:hover { background: #fecaca; }

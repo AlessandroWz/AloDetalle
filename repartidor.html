@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mis Entregas · Repartidor · Alodetalle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=DM+Serif+Display&family=Inria+Serif:wght@700&family=Istok+Web:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/pedidosadmin.css" />
+  <link rel="stylesheet" href="css/repartidor.css" />
+</head>
+<body>
+  <div class="adm">
+    <aside class="side" id="side" aria-label="Menú de administrador">
+      <div class="side__brand">
+        <a href="admin.html" class="side__logo">Alo<span>detalle</span></a>
+        <span class="side__role">ADMINISTRADOR</span>
+      </div>
+
+      <p class="side__label">PRINCIPAL</p>
+      <nav class="side__nav">
+        <a href="admin.html"><span class="ico" aria-hidden="true">📊</span>Dashboard</a>
+        <a href="pedidosadmin.html"><span class="ico" aria-hidden="true">📦</span>Pedidos</a>
+        <a href="productos.html"><span class="ico" aria-hidden="true">🎁</span>Productos</a>
+        <a href="usuarios.html"><span class="ico" aria-hidden="true">👥</span>Usuarios</a>
+        <a href="repartidor.html" class="on" aria-current="page"><span class="ico" aria-hidden="true">🛵</span>Vista Repartidor (demo)</a>
+      </nav>
+
+      <div class="side__user">
+        <span class="avatar" aria-hidden="true"></span>
+        <div>
+          <b>Ana García</b>
+          <small>Administrador</small>
+        </div>
+        <button type="button" class="logout" id="logout">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="top">
+        <button type="button" class="top__burger" id="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        <h2>Mis Entregas</h2>
+        <div class="top__actions">
+          <label class="search search--top"><span class="sr">Buscar</span><span class="lupa" aria-hidden="true">🔍</span><input type="search" id="top-search" placeholder="Buscar pedido, cliente..." /></label>
+          <a href="#" class="newbtn">+ Nuevo Pedido</a>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="hello">
+          <div>
+            <h1 id="saludo">Hola</h1>
+            <p id="sub"></p>
+          </div>
+          <label class="disp">Disponible:
+            <span class="sw"><input type="checkbox" id="disp" role="switch" /><span aria-hidden="true"></span></span>
+          </label>
+        </div>
+
+        <section class="kpis" id="kpis" aria-label="Resumen de entregas"></section>
+
+        <div class="ents" id="ents"></div>
+        <div class="vacio" id="vacio">
+          <i aria-hidden="true">🛵</i>
+          <p>No tienes pedidos asignados en este momento.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/repartidor.js"></script>
+</body>
+</html>
