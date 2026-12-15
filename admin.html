@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard · Administrador · Alodetalle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=DM+Serif+Display&family=Inria+Serif:wght@700&family=Istok+Web:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="adm">
+    <aside class="side" id="side" aria-label="Menú de administrador">
+      <div class="side__brand">
+        <a href="admin.html" class="side__logo">Alo<span>detalle</span></a>
+        <span class="side__role">ADMINISTRADOR</span>
+      </div>
+
+      <p class="side__label">PRINCIPAL</p>
+      <nav class="side__nav">
+        <a href="admin.html" class="on" aria-current="page"><span class="ico">📊</span>Dashboard</a>
+        <a href="pedidosadmin.html"><span class="ico">📦</span>Pedidos <b class="count" id="pend-count">1</b></a>
+        <a href="#"><span class="ico" aria-hidden="true">🎁</span>Productos</a>
+        <a href="#"><span class="ico">👥</span>Usuarios</a>
+        <a href="#"><span class="ico">🛵</span>Vista Repartidor (demo)</a>
+      </nav>
+
+      <div class="side__user">
+        <span class="avatar" aria-hidden="true"></span>
+        <div>
+          <b id="adm-name">Ana García</b>
+          <small>Administrador</small>
+        </div>
+        <button type="button" class="logout" id="logout">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="top">
+        <button type="button" class="top__burger" id="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        <h2>Dashboard</h2>
+        <div class="top__actions">
+          <label class="search"><span class="sr">Buscar</span><input type="search" id="search" placeholder="Buscar pedido, cliente..." /></label>
+          <a href="#" class="newbtn">+ Nuevo Pedido</a>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="head">
+          <div>
+            <h1>Dashboard</h1>
+            <p class="muted">Resumen del día</p>
+          </div>
+          <p class="date" id="today"></p>
+        </div>
+
+        <section class="stats" aria-label="Resumen del día" id="stats"></section>
+
+        <div class="cols">
+          <section class="card" aria-labelledby="t-ped">
+            <div class="card__head">
+              <h3 id="t-ped">Pedidos Recientes</h3>
+              <a href="#" class="ghost">Ver todos</a>
+            </div>
+            <div class="tbl">
+              <table>
+                <thead><tr><th>ID</th><th>CLIENTE</th><th>PACK</th><th>ESTADO</th><th>TOTAL</th></tr></thead>
+                <tbody id="orders"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="t-act">
+            <div class="card__head"><h3 id="t-act">Actividad Reciente</h3></div>
+            <ul class="act" id="activity"></ul>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

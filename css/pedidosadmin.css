@@ -1,0 +1,40 @@
+/* Pedidos (diseño de Figma). Se carga después de admin.css */
+.newbig { display: inline-flex; align-items: center; height: 30px; padding: 0 16px; border-radius: 7px; background: var(--navy); color: #fff; font-size: 14px; white-space: nowrap; }
+.newbig:hover { filter: brightness(1.2); }
+
+.search--top { position: relative; display: block; }
+.search--top input { padding-left: 46px; }
+.lupa { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); font-size: 15px; pointer-events: none; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; padding: 17px 24px 15px; }
+.tsearch { position: relative; display: block; }
+.tsearch .lupa { left: 14px; }
+.tsearch input { width: 240px; height: 32px; padding: 0 12px 0 40px; background: #fff; border: 1px solid #eef0ec; border-radius: 8px; font: 700 12px var(--nav); color: var(--navy); }
+.tsearch input::placeholder { color: var(--muted); }
+.tsel select { height: 32px; padding: 0 34px 0 14px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23969da2' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center; border: 1px solid #eef0ec; border-radius: 8px; font: 700 12px var(--nav); color: var(--muted); appearance: none; -webkit-appearance: none; }
+.tsel--1 select { width: 165px; } .tsel--2 select { width: 195px; }
+.tsearch input:focus, .tsel select:focus { outline: none; border-color: var(--gold); }
+
+.ped { min-width: 1000px; }
+.ped th { white-space: nowrap; }
+.ped td { padding: 14px 16px; }
+.ped .chk { width: 50px; padding-left: 16px; padding-right: 0; }
+.ped input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--navy); cursor: pointer; }
+.chip { display: inline-block; padding: 4px 10px; border-radius: 4px; background: #eef0ec; font-size: 11px; color: #737482; white-space: nowrap; }
+.ped td.cli { letter-spacing: 0; }
+.ped .cli b { display: block; font-size: 12px; color: var(--navy); }
+.ped .cli small { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.ped .pack { max-width: 190px; font-size: 12px; color: var(--muted); }
+.rep { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.rep i { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); }
+.rep--none { font-size: 11px; }
+.ped .tot { font-size: 12px; color: var(--navy); }
+.ped .fecha { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.acts { display: flex; gap: 6px; }
+.acts button { height: 25px; padding: 0 14px; background: #f8f9f7; border: 0; border-radius: 8px; font: 700 12px var(--nav); color: var(--navy); }
+.acts button:hover { background: #eef0ec; }
+
+.pill--asignado { background: #e6edeb; color: #2b6cb0; }
+.pill--confirmado { background: #dbeafe; color: #1d4ed8; }
+
+@media (max-width: 520px) { .newbig { display: none; } .tsearch input { width: 100%; } .tsearch { flex: 1 1 100%; } }

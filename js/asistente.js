@@ -8,9 +8,14 @@ const QUESTIONS = [
     opts: [['relajada', '🌊', 'Relajada', 'Tranquila, zen, disfruta el silencio'], ['social', '🌟', 'Social', 'Extrovertida, alegre, energía alta'], ['ambiciosa', '🚀', 'Ambiciosa', 'Enfocada, líder, siempre avanzando'], ['mistica', '🔮', 'Mística', 'Espiritual, sensible, introspectiva']] },
   { id: 'estetica', title: '¿Qué estética prefiere esa persona?', sub: 'El estilo visual dice mucho sobre lo que alguien valora en un regalo.',
     opts: [['minimalista', '⬜', 'Minimalista', 'Menos es más, orden y calma'], ['elegante', '💎', 'Elegante', 'Premium, refinado, sin excesos'], ['creativa', '🎨', 'Creativa', 'Colorida, original, artística']] },
-  { id: 'emocion', title: '¿Qué quieres que sienta al abrir el regalo?', sub: 'La emoción que despierte el regalo es lo que más se recuerda.', last: true,
+  { id: 'emocion', title: '¿Qué quieres que sienta al abrir el regalo?', sub: 'La emoción que despierte el regalo es lo que más se recuerda.',
     opts: [['sorpresa', '🤩', 'Sorpresa total', 'Que no se lo espera para nada'], ['paz', '☮️', 'Paz profunda', 'Que se sienta cuidada y amada'], ['nostalgia', '🥹', 'Nostalgia bonita', 'Que recuerde algo especial juntos']] },
+  { id: 'presupuesto', title: '¿Qué rango de precio es el que deseas?', sub: 'Te mostraremos las recomendaciones que se ajusten a tu presupuesto.', last: true, cols: 2,
+    opts: [['bajo', '💰', 'Hasta S/. 100', 'Detalles sencillos y con cariño'], ['medio', '🎁', 'S/. 101 - 150', 'Un equilibrio entre precio y detalle'], ['alto', '💝', 'S/. 151 - 250', 'Packs más completos'], ['premium', '💎', 'Más de S/. 250', 'Lo más exclusivo']] },
 ];
+
+// Rangos de precio (S/.) de la pregunta de presupuesto
+const BUDGETS = { bajo: [0, 100], medio: [101, 150], alto: [151, 250], premium: [251, Infinity] };
 
 // ---------- Catálogo de demostración y etiquetas de cada pack ----------
 const PACKS = [
@@ -31,13 +36,17 @@ const PACKS = [
 ];
 
 // ---------- Recomendación: puntúa cuántas respuestas coinciden con las etiquetas del pack ----------
+// Primero van los packs dentro del rango de precio elegido; si hay menos de 3, se completan con los de precio más cercano.
 function recommend(answers) {
-  const total = QUESTIONS.length;
+  const scored = QUESTIONS.filter((q) => q.id !== 'presupuesto'); // el presupuesto no tiene etiquetas
+  const total = scored.length;
+  const [min, max] = BUDGETS[answers.presupuesto] || [0, Infinity];
+  const dist = (price) => (price < min ? min - price : price > max ? price - max : 0);
   return PACKS
-    .map((p, i) => ({ p, i, score: QUESTIONS.reduce((n, q) => n + (p.tags[q.id].includes(answers[q.id]) ? 1 : 0), 0) }))
-    .sort((a, b) => b.score - a.score || a.i - b.i)
+    .map((p, i) => ({ p, i, d: dist(p.price), score: scored.reduce((n, q) => n + (p.tags[q.id].includes(answers[q.id]) ? 1 : 0), 0) }))
+    .sort((a, b) => (a.d > 0) - (b.d > 0) || (a.d > 0 ? a.d - b.d : 0) || b.score - a.score || a.i - b.i)
     .slice(0, 3)
-    .map(({ p, score }) => ({ ...p, match: Math.round(55 + (score / total) * 43) }));
+    .map(({ p, score, d }) => ({ ...p, outOfRange: d > 0, match: Math.round(55 + (score / total) * 43) }));
 }
 
 // ---------- Interfaz ----------
@@ -92,7 +101,7 @@ function renderResults() {
               <span class="match">${r.match}% de compatibilidad</span>
               <h3>${r.name}</h3>
               <p>${r.desc}</p>
-              <span class="price">S/. ${r.price}</span>
+              <span class="price">S/. ${r.price}</span>${r.outOfRange ? '<small class="out">Un poco fuera de tu rango de precio</small>' : ''}
               <button type="button" class="pick" data-id="${r.id}">Elegir este pack →</button>
             </div>
           </article>`).join('')}
@@ -145,4 +154,3 @@ console.log("QUIZ:", quiz);
 console.log("VIEW:", view);
 //iniciar
 renderQuestion();
-

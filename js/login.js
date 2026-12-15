@@ -5,6 +5,10 @@ const errorEl = document.getElementById('error');
 const submit = document.getElementById('submit');
 const toggle = document.getElementById('pw-toggle');
 
+// Cuenta de administrador (SOLO demo). Cuando exista el backend, el servidor decide el rol y esto se elimina:
+// nunca dejes credenciales reales en el código del navegador.
+const ADMIN = { email: 'admin@alodetalle.com', password: 'admin123' };
+
 // Mostrar / ocultar contraseña
 toggle.addEventListener('click', () => {
   const show = password.type === 'password';
@@ -44,8 +48,11 @@ form.addEventListener('submit', async (e) => {
 
     // --- SESIÓN SIMULADA (solo para la demo; se reemplaza cuando exista el backend) ---
     console.log('Login enviado', { email: email.value, remember: form.remember.checked });
+    // El rol depende del correo y la contraseña: la cuenta de admin va al dashboard, el resto (clientes) al index.
+    const isAdmin = email.value.trim().toLowerCase() === ADMIN.email && password.value === ADMIN.password;
     localStorage.setItem('loggedIn', 'true');
-    window.location.href = 'index.html';
+    localStorage.setItem('role', isAdmin ? 'admin' : 'cliente');
+    window.location.href = isAdmin ? 'admin.html' : 'index.html';
   } catch (err) {
     errorEl.textContent = err.message;
   } finally {

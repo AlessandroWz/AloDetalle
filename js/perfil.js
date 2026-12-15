@@ -39,7 +39,7 @@
 
   // Cerrar sesión: borra la sesión y vuelve al login
   document.getElementById('logout').addEventListener('click', () => {
-    try { localStorage.removeItem('loggedIn'); } catch (e) {}
+    try { localStorage.removeItem('loggedIn'); localStorage.removeItem('role'); } catch (e) {}
     window.location.replace('login.html');
   });
 })();
