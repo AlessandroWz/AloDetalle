@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=DM+Serif+Display&family=Inria+Serif:wght@700&family=Istok+Web:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/admin.css" />
   <link rel="stylesheet" href="css/pedidosadmin.css" />
+  <link rel="stylesheet" href="css/nuevopedido.css" />  
 </head>
 <body>
   <div class="adm">
@@ -43,7 +44,6 @@
         <h2>Pedidos</h2>
         <div class="top__actions">
           <label class="search search--top"><span class="sr">Buscar</span><span class="lupa" aria-hidden="true">🔍</span><input type="search" id="top-search" placeholder="Buscar pedido, cliente..." /></label>
-          <a href="#" class="newbtn">+ Nuevo Pedido</a>
         </div>
       </header>
 
@@ -53,7 +53,7 @@
             <h1>Pedidos</h1>
             <p class="muted">Gestión y seguimiento de órdenes</p>
           </div>
-          <a href="#" class="newbig">+ Nuevo Pedido</a>
+          <a href="#" class="newbig" data-nuevo-pedido>+ Nuevo Pedido</a>
         </div>
 
         <section class="card">
@@ -66,6 +66,7 @@
                 <option value="asignado">Asignado</option>
                 <option value="camino">En Camino</option>
                 <option value="entregado">Entregado</option>
+                <option value="cancelado">Cancelado</option>
               </select>
             </label>
             <label class="tsel tsel--2"><span class="sr">Repartidor</span>
@@ -94,6 +95,61 @@
     </div>
   </div>
 
-  <script src="js/pedidosadmin.js"></script>
+  <dialog class="np" id="pd" aria-labelledby="pd-title">
+  <form id="pd-form">
+    <div class="np__head">
+      <h2 id="pd-title">Pedido</h2>
+      <button type="button" class="np__x" id="pd-x" aria-label="Cerrar">✕</button>
+    </div>
+
+    <dl class="pd__grid">
+      <div><dt>Cliente</dt><dd id="pd-cliente"></dd></div>
+      <div><dt>Teléfono</dt><dd id="pd-tel"></dd></div>
+      <div><dt>Fecha</dt><dd id="pd-fecha"></dd></div>
+      <div><dt>Pago</dt><dd id="pd-pago"></dd></div>
+      <div class="pd__full"><dt>Dirección</dt><dd id="pd-dir"></dd></div>
+      <div class="pd__full"><dt>Mensaje de tarjeta</dt><dd class="pd__msg" id="pd-msg"></dd></div>
+    </dl>
+
+    <div class="pd__box">
+      <div class="pd__line"><span id="pd-pack"></span><b id="pd-precio"></b></div>
+      <small id="pd-cant"></small>
+      <div class="pd__line pd__total"><span>Total</span><b id="pd-total"></b></div>
+    </div>
+
+    <div class="np__row">
+      <label class="np__f"><span>Estado</span><select id="pd-estado"></select></label>
+      <label class="np__f"><span>Repartidor</span><select id="pd-rep"></select></label>
+    </div>
+
+    <div class="np__foot">
+      <button type="button" class="np__cancel" id="pd-cerrar">Cerrar</button>
+      <button type="button" class="np__danger" id="pd-cancelar">Cancelar pedido</button>
+      <button type="submit" class="np__ok">Guardar cambios</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="np np--asignar" id="as" aria-labelledby="as-title">
+  <form id="as-form">
+    <div class="np__head">
+      <h2 id="as-title">Asignar Repartidor</h2>
+      <button type="button" class="np__x" id="as-x" aria-label="Cerrar">✕</button>
+    </div>
+
+    <p class="as__info">Cliente: <b id="as-cli"></b> - Pack: <span id="as-pack"></span></p>
+
+    <label class="np__f"><span>Selecciona repartidor</span>
+      <select id="as-rep" required></select>
+    </label>
+
+    <div class="np__foot as__foot">
+      <button type="button" class="np__cancel" id="as-cancel">Cancelar</button>
+      <button type="submit" class="np__ok">Asignar</button>
+    </div>
+  </form>
+</dialog>
+  <script src="js/nuevopedido.js"></script>
+<script src="js/pedidosadmin.js"></script>   <!-- en admin.html sería js/admin.js -->
 </body>
 </html>
